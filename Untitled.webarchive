@@ -1,0 +1,355 @@
+bplist00�_WebMainResource�	
+_WebResourceTextEncodingName_WebResourceData_WebResourceMIMEType_WebResourceFrameName^WebResourceURLUUTF-8O*�<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  
+  
+  
+
+  <title>Untitled</title>
+
+    <link rel="canonical" href="https://codepen.io/Tala-saeed-Aldusary/pen/VYjgJWg">
+  
+  
+  
+  
+
+  
+  
+  
+</head>
+
+<body>
+  
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق نافس</title>
+
+<style>
+body{font-family:Arial;direction:rtl;text-align:center;margin:0;background:linear-gradient(#1abc9c,#e0fdf9);}
+header{background:#16a085;color:white;padding:15px;font-size:22px;font-weight:bold;position:relative;}
+.screen{display:none;padding:20px;}
+#welcomeScreen{display:block;}
+input,button,select,textarea{padding:10px;margin:6px;border-radius:10px;border:1px solid #16a085;}
+button{background:#16a085;color:white;border:none;cursor:pointer;}
+button:hover{background:#138d75;}
+.question{text-align:right;margin:10px;}
+.certificate{border:4px solid #16a085;padding:20px;border-radius:20px;margin:20px;background:white;text-align:right;}
+.secret-btn{position:absolute;top:10px;right:10px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.3);}
+table{width:98%;margin:20px auto;border-collapse:collapse;background:white;font-size:13px;}
+th,td{padding:6px;border:1px solid #16a085;text-align:center;}
+th{background:#16a085;color:white;}
+.back-btn{background:#7f8c8d;}
+.confirmBox{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+.confirmContent{
+background:white;
+padding:20px;
+border-radius:15px;
+width:300px;
+}
+</style>
+
+
+
+
+<header>
+تطبيق نافس التدريبي
+<button class="secret-btn" onclick="showAdminLogin()">🔒</button>
+</header>
+
+<!-- الرئيسية -->
+<div id="welcomeScreen" class="screen">
+<h2>مرحبا بك في تطبيق نافس</h2>
+<button onclick="startReg()">ابدأ الاختبار</button>
+<button onclick="showAbout()">عن التطبيق</button>
+</div>
+
+<!-- عن التطبيق -->
+<div id="aboutScreen" class="screen">
+<h3>عن التطبيق</h3>
+<p>منصة تدريبية تحتوي على 8 أسئلة اختيار + 2 مقالي لكل مادة مع تصحيح آلي ولوحة مسؤول متقدمة.</p>
+<button class="back-btn" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- تسجيل -->
+<div id="regScreen" class="screen">
+<h3>تسجيل الطالب</h3>
+<input id="name" placeholder="الاسم"><br>
+<input id="school" placeholder="المدرسة"><br>
+<input id="email" placeholder="البريد"><br>
+<input type="password" id="password" placeholder="كلمة المرور"><br>
+<button onclick="goSubject()">التالي</button>
+<button class="back-btn" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- اختيار المادة -->
+<div id="subjectScreen" class="screen">
+<h3>اختر المادة</h3>
+<select id="subject">
+<option value="math">رياضيات</option>
+<option value="arabic">لغتي</option>
+<option value="science">علوم</option>
+</select>
+<button onclick="startQuiz()">ابدأ</button>
+<button class="back-btn" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- الاختبار -->
+<div id="quizScreen" class="screen">
+<div id="questions"></div>
+<button onclick="finishQuiz()">إنهاء</button>
+</div>
+
+<!-- الشهادة -->
+<div id="certificateScreen" class="screen">
+<div class="certificate" id="certificate"></div>
+<button onclick="backHome()">العودة للرئيسية</button>
+</div>
+
+<!-- دخول المسؤول -->
+<div id="adminLogin" class="screen">
+<h3>دخول المسؤول</h3>
+<input type="password" id="adminPass">
+<button onclick="checkAdminPass()">دخول</button>
+<button class="back-btn" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- لوحة المسؤول -->
+<div id="adminPanel" class="screen">
+<h2>لوحة المسؤول</h2>
+
+<select onchange="sortData(this.value)">
+<option value="">-- اختر الفرز --</option>
+<option value="nameAsc">أبجدي تصاعدي</option>
+<option value="nameDesc">أبجدي تنازلي</option>
+<option value="scoreDesc">الدرجة من الأعلى للأدنى</option>
+</select>
+
+<button onclick="confirmClearAll()">حذف جميع البيانات</button>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الاسم</th>
+<th>المدرسة</th>
+<th>البريد</th>
+<th>المادة</th>
+<th>الدرجة</th>
+<th>تاريخ ووقت التسجيل</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<button class="back-btn" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- صندوق التأكيد -->
+<div class="confirmBox" id="confirmBox">
+<div class="confirmContent">
+<p id="confirmText"></p>
+<button onclick="confirmYes()">نعم</button>
+<button onclick="closeConfirm()">إلغاء</button>
+</div>
+</div>
+
+<script>
+
+let currentStudent={},currentSubject="",currentQuestions=[];
+let deleteIndex=null;
+let clearAllMode=false;
+const adminPassword="123admin";
+
+const questionBank={
+math:[
+{q:"8×6=",a:"48",options:["42","48","36","54"]},
+{q:"45÷5=",a:"9",options:["5","8","9","10"]},
+{q:"12+18=",a:"30",options:["28","30","32","26"]},
+{q:"100-37=",a:"63",options:["73","63","53","67"]},
+{q:"مربع 5=",a:"25",options:["20","15","25","10"]},
+{q:"نصف 50=",a:"25",options:["20","30","25","35"]},
+{q:"144÷12=",a:"12",options:["14","12","10","16"]},
+{q:"3/4 من 20=",a:"15",options:["10","12","15","18"]},
+{q:"اشرح مساحة المربع",type:"essay"},
+{q:"اكتب مسألة ضرب",type:"essay"}
+],
+arabic:[
+{q:"جمع قلم",a:"أقلام",options:["قلمات","أقلام","قلمون","قلمي"]},
+{q:"ضد طويل",a:"قصير",options:["قصير","عالي","قريب","كبير"]},
+{q:"مرادف سعيد",a:"فرح",options:["حزين","فرح","غاضب","قلق"]},
+{q:"نوع كلمة مدرسة",a:"اسم",options:["فعل","اسم","حرف","ضمير"]},
+{q:"مفرد كتب",a:"كتاب",options:["كتبة","كتاب","كاتب","كتابي"]},
+{q:"نوع جملة يذاكر الطالب",a:"فعلية",options:["اسمية","فعلية","تعجبية","أمر"]},
+{q:"جمع معلم",a:"معلمون",options:["معلمات","معلمون","معلمي","معلمة"]},
+{q:"ضد سريع",a:"بطيء",options:["بطيء","سريع","متوسط","أبطأ"]},
+{q:"اكتب جملة عن العلم",type:"essay"},
+{q:"اذكر فائدة من القراءة",type:"essay"}
+],
+science:[
+{q:"كوكبنا هو",a:"الأرض",options:["المريخ","الأرض","الزهرة","زحل"]},
+{q:"مصدر الضوء الطبيعي",a:"الشمس",options:["القمر","النار","الشمس","النجوم"]},
+{q:"عضو التنفس",a:"الرئتان",options:["القلب","الرئتان","الكبد","المعدة"]},
+{q:"عملية صنع الغذاء",a:"البناء الضوئي",options:["التنفس","البناء الضوئي","الهضم","الدوران"]},
+{q:"أكبر كوكب",a:"المشتري",options:["الأرض","المشتري","المريخ","الزهرة"]},
+{q:"عدد الكواكب",a:"8",options:["7","8","9","10"]},
+{q:"تحول الماء لبخار",a:"تبخر",options:["تجمد","تبخر","تكثف","تسرب"]},
+{q:"تحتاج النباتات إلى",a:"الماء",options:["الضوء","الهواء","الماء","التربة"]},
+{q:"اشرح البناء الضوئي",type:"essay"},
+{q:"أهمية الماء",type:"essay"}
+]
+};
+
+function showScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+function backHome(){showScreen("welcomeScreen");}
+function startReg(){showScreen("regScreen");}
+function showAbout(){showScreen("aboutScreen");}
+
+function goSubject(){
+currentStudent={
+name:name.value,
+school:school.value,
+email:email.value
+};
+showScreen("subjectScreen");
+}
+
+function startQuiz(){
+currentSubject=subject.value;
+currentQuestions=questionBank[currentSubject];
+questions.innerHTML="";
+currentQuestions.forEach((q,i)=>{
+if(q.options){
+questions.innerHTML+=`<div class="question">${i+1}) ${q.q}<br>`+
+q.options.map(o=>`<label><input type="radio" name="q${i}" value="${o}"> ${o}</label><br>`).join("")+
+`</div>`;
+}else{
+questions.innerHTML+=`<div class="question">${i+1}) ${q.q}<br><textarea id="essay${i}"></textarea></div>`;
+}
+});
+showScreen("quizScreen");
+}
+
+function finishQuiz(){
+let score=0;
+let answerReport="";
+currentQuestions.forEach((q,i)=>{
+if(q.options){
+let sel=document.querySelector(`input[name="q${i}"]:checked`);
+let studentAns=sel?sel.value:"لم تجب";
+if(studentAns===q.a)score++;
+answerReport+=`<p><b>${i+1}) ${q.q}</b><br>
+إجابتك: ${studentAns}<br>
+الإجابة الصحيحة: ${q.a}</p>`;
+}else{
+let essay=document.getElementById(`essay${i}`).value||"لم تجب";
+answerReport+=`<p><b>${i+1}) ${q.q}</b><br>
+إجابتك: ${essay}<br>(سؤال مقالي)</p>`;
+}
+});
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+students.push({
+...currentStudent,
+subject:currentSubject,
+score:score,
+regDate:new Date().toLocaleString()
+});
+localStorage.setItem("students",JSON.stringify(students));
+
+certificate.innerHTML=`<h2>🎓 الشهادة</h2>
+<p>الاسم: ${currentStudent.name}</p>
+<p>المادة: ${currentSubject}</p>
+<p>الدرجة: ${score}/8</p>
+<hr>${answerReport}`;
+
+showScreen("certificateScreen");
+}
+
+function showAdminLogin(){showScreen("adminLogin");}
+function checkAdminPass(){
+if(adminPass.value===adminPassword){
+showScreen("adminPanel");
+loadAllData();
+}
+}
+
+function loadAllData(){
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+tableBody.innerHTML="";
+students.forEach((s,i)=>{
+tableBody.innerHTML+=`<tr>
+<td>${i+1}</td>
+<td>${s.name}</td>
+<td>${s.school}</td>
+<td>${s.email}</td>
+<td>${s.subject}</td>
+<td>${s.score}</td>
+<td>${s.regDate}</td>
+<td><button onclick="confirmDelete(${i})">حذف</button></td>
+</tr>`;
+});
+}
+
+function sortData(type){
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+if(type==="nameAsc")students.sort((a,b)=>a.name.localeCompare(b.name));
+if(type==="nameDesc")students.sort((a,b)=>b.name.localeCompare(a.name));
+if(type==="scoreDesc")students.sort((a,b)=>b.score-a.score);
+localStorage.setItem("students",JSON.stringify(students));
+loadAllData();
+}
+
+function confirmDelete(i){
+deleteIndex=i;
+clearAllMode=false;
+confirmText.innerText="هل تريد حذف هذه البيانات؟";
+confirmBox.style.display="flex";
+}
+
+function confirmClearAll(){
+clearAllMode=true;
+confirmText.innerText="هل تريد حذف جميع البيانات؟";
+confirmBox.style.display="flex";
+}
+
+function confirmYes(){
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+if(clearAllMode){
+localStorage.removeItem("students");
+}else{
+students.splice(deleteIndex,1);
+localStorage.setItem("students",JSON.stringify(students));
+}
+confirmBox.style.display="none";
+loadAllData();
+}
+
+function closeConfirm(){
+confirmBox.style.display="none";
+}
+
+</script>
+
+
+  
+  
+  
+
+
+
+</body></html>Ytext/htmlP_Bhttps://cdpn.io/pen/debug/VYjgJWg?authentication_hash=XxrVwbKpVKJA    ( F X n � � �+t+~+                           +�
